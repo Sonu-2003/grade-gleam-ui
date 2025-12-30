@@ -2,25 +2,66 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { DashboardLayout } from "@/layouts/DashboardLayout";
+
+// Pages
+import LoginPage from "@/pages/LoginPage";
+import NotFound from "@/pages/NotFound";
+
+// Student Pages
+import StudentDashboard from "@/pages/student/StudentDashboard";
+import StudentTests from "@/pages/student/StudentTests";
+import TestDetails from "@/pages/student/TestDetails";
+import StudentReports from "@/pages/student/StudentReports";
+
+// Teacher Pages
+import TeacherDashboard from "@/pages/teacher/TeacherDashboard";
+import ManageTests from "@/pages/teacher/ManageTests";
+import CreateTest from "@/pages/teacher/CreateTest";
+import Submissions from "@/pages/teacher/Submissions";
+import Students from "@/pages/teacher/Students";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+    <AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/login" element={<LoginPage />} />
+
+            {/* Student Routes */}
+            <Route path="/student" element={<DashboardLayout requiredRole="student" />}>
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<StudentDashboard />} />
+              <Route path="tests" element={<StudentTests />} />
+              <Route path="tests/:testId" element={<TestDetails />} />
+              <Route path="reports" element={<StudentReports />} />
+            </Route>
+
+            {/* Teacher Routes */}
+            <Route path="/teacher" element={<DashboardLayout requiredRole="teacher" />}>
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<TeacherDashboard />} />
+              <Route path="tests" element={<ManageTests />} />
+              <Route path="create-test" element={<CreateTest />} />
+              <Route path="submissions" element={<Submissions />} />
+              <Route path="students" element={<Students />} />
+            </Route>
+
+            {/* Catch-all */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </AuthProvider>
   </QueryClientProvider>
 );
 
