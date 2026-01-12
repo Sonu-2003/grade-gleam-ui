@@ -6,8 +6,11 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { DashboardLayout } from "@/layouts/DashboardLayout";
 
-// Pages
+// Public Pages
+import LandingPage from "@/pages/LandingPage";
 import LoginPage from "@/pages/LoginPage";
+import RequestDemo from "@/pages/RequestDemo";
+import PricingPage from "@/pages/PricingPage";
 import NotFound from "@/pages/NotFound";
 
 // Student Pages
@@ -23,6 +26,9 @@ import CreateTest from "@/pages/teacher/CreateTest";
 import Submissions from "@/pages/teacher/Submissions";
 import Students from "@/pages/teacher/Students";
 
+// Admin Pages
+import InstituteSettings from "@/pages/admin/InstituteSettings";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -34,8 +40,10 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             {/* Public Routes */}
-            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/request-demo" element={<RequestDemo />} />
+            <Route path="/pricing" element={<PricingPage />} />
 
             {/* Student Routes */}
             <Route path="/student" element={<DashboardLayout requiredRole="student" />}>
@@ -54,6 +62,7 @@ const App = () => (
               <Route path="create-test" element={<CreateTest />} />
               <Route path="submissions" element={<Submissions />} />
               <Route path="students" element={<Students />} />
+              <Route path="settings" element={<InstituteSettings />} />
             </Route>
 
             {/* Catch-all */}

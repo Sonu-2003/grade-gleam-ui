@@ -1,5 +1,5 @@
 // User types
-export type UserRole = 'student' | 'teacher';
+export type UserRole = 'student' | 'teacher' | 'institute_admin';
 
 export interface User {
   id: string;
@@ -8,6 +8,29 @@ export interface User {
   role: UserRole;
   avatar?: string;
   batch?: string; // For students
+  instituteId?: string; // Organization they belong to
+}
+
+// Institute/Organization for SaaS multi-tenancy
+export type SubscriptionPlan = 'starter' | 'professional' | 'enterprise';
+export type SubscriptionStatus = 'trial' | 'active' | 'expired' | 'cancelled';
+
+export interface Institute {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  address?: string;
+  logo?: string;
+  website?: string;
+  plan: SubscriptionPlan;
+  subscriptionStatus: SubscriptionStatus;
+  trialEndsAt?: string;
+  createdAt: string;
+  maxStudents: number;
+  maxTeachers: number;
+  currentStudents: number;
+  currentTeachers: number;
 }
 
 // Test types
@@ -28,6 +51,7 @@ export interface Test {
   createdBy: string;
   createdAt: string;
   assignedTo: string[]; // Student IDs or batch names
+  instituteId?: string;
 }
 
 export interface Submission {
@@ -62,4 +86,44 @@ export interface Batch {
   id: string;
   name: string;
   studentIds: string[];
+  instituteId?: string;
+}
+
+// Pricing plan details
+export interface PricingPlan {
+  id: SubscriptionPlan;
+  name: string;
+  description: string;
+  price: string;
+  priceNote?: string;
+  features: string[];
+  highlighted?: boolean;
+  cta: string;
+}
+
+// Demo request
+export interface DemoRequest {
+  instituteName: string;
+  contactName: string;
+  email: string;
+  phone?: string;
+  studentCount: string;
+  message?: string;
+}
+
+// Feature for landing page
+export interface Feature {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+// Testimonial
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  institute: string;
+  content: string;
+  avatar?: string;
 }

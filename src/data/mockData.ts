@@ -1,4 +1,21 @@
-import { User, Test, Submission, ReportCard, Batch, Board } from '@/types';
+import { User, Test, Submission, ReportCard, Batch, Board, Institute, PricingPlan, Testimonial } from '@/types';
+
+// Mock Institute (current organization)
+export const mockInstitute: Institute = {
+  id: 'inst-1',
+  name: 'Springfield Academy',
+  email: 'admin@springfield.edu',
+  phone: '+1 (555) 123-4567',
+  address: '123 Education Lane, Springfield, IL 62701',
+  website: 'https://springfield.edu',
+  plan: 'professional',
+  subscriptionStatus: 'active',
+  createdAt: '2024-01-15T10:00:00',
+  maxStudents: 500,
+  maxTeachers: 50,
+  currentStudents: 127,
+  currentTeachers: 12,
+};
 
 // Mock Users
 export const mockUsers: User[] = [
@@ -8,6 +25,7 @@ export const mockUsers: User[] = [
     email: 'alex.johnson@student.edu',
     role: 'student',
     batch: 'Grade 10 - A',
+    instituteId: 'inst-1',
   },
   {
     id: 'student-2',
@@ -15,6 +33,7 @@ export const mockUsers: User[] = [
     email: 'emma.williams@student.edu',
     role: 'student',
     batch: 'Grade 10 - A',
+    instituteId: 'inst-1',
   },
   {
     id: 'student-3',
@@ -22,6 +41,7 @@ export const mockUsers: User[] = [
     email: 'michael.chen@student.edu',
     role: 'student',
     batch: 'Grade 10 - B',
+    instituteId: 'inst-1',
   },
   {
     id: 'student-4',
@@ -29,18 +49,28 @@ export const mockUsers: User[] = [
     email: 'sarah.davis@student.edu',
     role: 'student',
     batch: 'Grade 11 - A',
+    instituteId: 'inst-1',
   },
   {
     id: 'teacher-1',
     name: 'Dr. Robert Smith',
     email: 'robert.smith@institute.edu',
     role: 'teacher',
+    instituteId: 'inst-1',
   },
   {
     id: 'teacher-2',
     name: 'Prof. Lisa Anderson',
     email: 'lisa.anderson@institute.edu',
     role: 'teacher',
+    instituteId: 'inst-1',
+  },
+  {
+    id: 'admin-1',
+    name: 'John Administrator',
+    email: 'admin@springfield.edu',
+    role: 'institute_admin',
+    instituteId: 'inst-1',
   },
 ];
 
@@ -59,6 +89,7 @@ export const mockTests: Test[] = [
     createdBy: 'teacher-1',
     createdAt: '2024-12-20T10:00:00',
     assignedTo: ['Grade 10 - A', 'Grade 10 - B'],
+    instituteId: 'inst-1',
   },
   {
     id: 'test-2',
@@ -73,6 +104,7 @@ export const mockTests: Test[] = [
     createdBy: 'teacher-1',
     createdAt: '2024-12-22T14:00:00',
     assignedTo: ['Grade 11 - A'],
+    instituteId: 'inst-1',
   },
   {
     id: 'test-3',
@@ -87,6 +119,7 @@ export const mockTests: Test[] = [
     createdBy: 'teacher-2',
     createdAt: '2024-12-25T09:00:00',
     assignedTo: ['Grade 10 - A'],
+    instituteId: 'inst-1',
   },
   {
     id: 'test-4',
@@ -101,6 +134,7 @@ export const mockTests: Test[] = [
     createdBy: 'teacher-2',
     createdAt: '2024-12-18T11:00:00',
     assignedTo: ['Grade 10 - A', 'Grade 10 - B'],
+    instituteId: 'inst-1',
   },
   {
     id: 'test-5',
@@ -115,6 +149,7 @@ export const mockTests: Test[] = [
     createdBy: 'teacher-1',
     createdAt: '2024-12-28T08:00:00',
     assignedTo: ['Grade 10 - A'],
+    instituteId: 'inst-1',
   },
 ];
 
@@ -234,16 +269,19 @@ export const mockBatches: Batch[] = [
     id: 'batch-1',
     name: 'Grade 10 - A',
     studentIds: ['student-1', 'student-2'],
+    instituteId: 'inst-1',
   },
   {
     id: 'batch-2',
     name: 'Grade 10 - B',
     studentIds: ['student-3'],
+    instituteId: 'inst-1',
   },
   {
     id: 'batch-3',
     name: 'Grade 11 - A',
     studentIds: ['student-4'],
+    instituteId: 'inst-1',
   },
 ];
 
@@ -274,4 +312,132 @@ export const availableGrades = [
   'Grade 10',
   'Grade 11',
   'Grade 12',
+];
+
+// Pricing Plans
+export const pricingPlans: PricingPlan[] = [
+  {
+    id: 'starter',
+    name: 'Starter',
+    description: 'Perfect for small coaching centers',
+    price: '$49',
+    priceNote: '/month',
+    features: [
+      'Up to 100 students',
+      'Up to 5 teachers',
+      'Unlimited tests',
+      'PDF submission & evaluation',
+      'Basic analytics',
+      'Email support',
+    ],
+    cta: 'Get Started',
+  },
+  {
+    id: 'professional',
+    name: 'Professional',
+    description: 'Ideal for growing institutes',
+    price: '$149',
+    priceNote: '/month',
+    features: [
+      'Up to 500 students',
+      'Up to 25 teachers',
+      'Unlimited tests',
+      'PDF submission & evaluation',
+      'Advanced analytics & reports',
+      'Batch management',
+      'Priority email support',
+      'Custom branding',
+    ],
+    highlighted: true,
+    cta: 'Get Started',
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    description: 'For large educational institutions',
+    price: 'Custom',
+    features: [
+      'Unlimited students',
+      'Unlimited teachers',
+      'Unlimited tests',
+      'PDF submission & evaluation',
+      'Enterprise analytics',
+      'Advanced batch management',
+      'Dedicated support manager',
+      'Custom integrations',
+      'White-label solution',
+      'SLA guarantee',
+    ],
+    cta: 'Contact Sales',
+  },
+];
+
+// Testimonials
+export const testimonials: Testimonial[] = [
+  {
+    id: '1',
+    name: 'Dr. Priya Sharma',
+    role: 'Principal',
+    institute: 'Delhi International School',
+    content: 'EduTest has revolutionized our examination process. We\'ve reduced administrative overhead by 70% and can now focus more on teaching quality.',
+    avatar: 'PS',
+  },
+  {
+    id: '2',
+    name: 'Michael Roberts',
+    role: 'Director of Operations',
+    institute: 'Cambridge Prep Academy',
+    content: 'The platform is incredibly intuitive. Our teachers adopted it within days, and parents love the transparent reporting system.',
+    avatar: 'MR',
+  },
+  {
+    id: '3',
+    name: 'Sarah Chen',
+    role: 'Head of Academics',
+    institute: 'Singapore Learning Hub',
+    content: 'Managing 500+ students across multiple boards was a nightmare. EduTest made it seamless. The batch management feature is a game-changer.',
+    avatar: 'SC',
+  },
+];
+
+// Landing page features
+export const landingFeatures = [
+  {
+    icon: 'FileText',
+    title: 'Digital Test Creation',
+    description: 'Create tests for any board - IGCSE, IB, A-Levels, CBSE, and more. Assign to batches or individual students.',
+  },
+  {
+    icon: 'Upload',
+    title: 'PDF Submissions',
+    description: 'Students upload answer sheets as PDFs. No more collecting physical papers or managing couriers.',
+  },
+  {
+    icon: 'CheckCircle',
+    title: 'Easy Evaluation',
+    description: 'Teachers evaluate submissions online. Add marks, detailed remarks, and instant feedback.',
+  },
+  {
+    icon: 'BarChart3',
+    title: 'Comprehensive Reports',
+    description: 'Auto-generated report cards. Track student performance across tests and subjects.',
+  },
+  {
+    icon: 'Users',
+    title: 'Batch Management',
+    description: 'Organize students into batches by grade, section, or custom groups. Assign tests to entire batches.',
+  },
+  {
+    icon: 'Shield',
+    title: 'Secure & Reliable',
+    description: 'Enterprise-grade security. Your data is encrypted and backed up. 99.9% uptime guarantee.',
+  },
+];
+
+// Stats for landing page
+export const landingStats = [
+  { value: '500+', label: 'Institutes' },
+  { value: '50,000+', label: 'Students' },
+  { value: '1M+', label: 'Tests Conducted' },
+  { value: '99.9%', label: 'Uptime' },
 ];
