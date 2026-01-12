@@ -41,6 +41,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     { to: '/teacher/create-test', icon: PlusCircle, label: 'Create Test' },
     { to: '/teacher/submissions', icon: ClipboardList, label: 'Submissions' },
     { to: '/teacher/students', icon: Users, label: 'Students' },
+    { to: '/teacher/settings', icon: LayoutDashboard, label: 'Institute Settings' },
   ];
 
   const links = user?.role === 'teacher' ? teacherLinks : studentLinks;
