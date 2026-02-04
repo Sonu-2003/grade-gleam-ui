@@ -29,7 +29,12 @@ import Students from "@/pages/teacher/Students";
 import TeacherNotificationSettings from "@/pages/teacher/NotificationSettings";
 
 // Admin Pages
+import AdminDashboard from "@/pages/admin/AdminDashboard";
+import AdminTeachers from "@/pages/admin/AdminTeachers";
+import AdminStudents from "@/pages/admin/AdminStudents";
+import AdminTests from "@/pages/admin/AdminTests";
 import InstituteSettings from "@/pages/admin/InstituteSettings";
+import AdminNotificationSettings from "@/pages/admin/NotificationSettings";
 
 const queryClient = new QueryClient();
 
@@ -69,10 +74,14 @@ const App = () => (
             </Route>
 
             {/* Admin Routes */}
-            <Route path="/admin" element={<DashboardLayout />}>
+            <Route path="/admin" element={<DashboardLayout requiredRole="institute_admin" />}>
               <Route index element={<Navigate to="dashboard" replace />} />
-              <Route path="dashboard" element={<TeacherDashboard />} />
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="teachers" element={<AdminTeachers />} />
+              <Route path="students" element={<AdminStudents />} />
+              <Route path="tests" element={<AdminTests />} />
               <Route path="settings" element={<InstituteSettings />} />
+              <Route path="notifications" element={<AdminNotificationSettings />} />
             </Route>
 
             {/* Catch-all */}
