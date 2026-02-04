@@ -41,10 +41,19 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     { to: '/teacher/create-test', icon: PlusCircle, label: 'Create Test' },
     { to: '/teacher/submissions', icon: ClipboardList, label: 'Submissions' },
     { to: '/teacher/students', icon: Users, label: 'Students' },
-    { to: '/teacher/settings', icon: LayoutDashboard, label: 'Institute Settings' },
   ];
 
-  const links = user?.role === 'teacher' ? teacherLinks : studentLinks;
+  const adminLinks = [
+    { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+    { to: '/admin/institutes', icon: GraduationCap, label: 'Manage Institutes' },
+    { to: '/admin/settings', icon: LayoutDashboard, label: 'Institute Settings' },
+  ];
+
+  const links = user?.role === 'institute_admin' 
+    ? adminLinks 
+    : user?.role === 'teacher' 
+      ? teacherLinks 
+      : studentLinks;
 
   return (
     <>

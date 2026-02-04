@@ -18,6 +18,7 @@ import StudentDashboard from "@/pages/student/StudentDashboard";
 import StudentTests from "@/pages/student/StudentTests";
 import TestDetails from "@/pages/student/TestDetails";
 import StudentReports from "@/pages/student/StudentReports";
+import StudentNotificationSettings from "@/pages/student/NotificationSettings";
 
 // Teacher Pages
 import TeacherDashboard from "@/pages/teacher/TeacherDashboard";
@@ -25,6 +26,7 @@ import ManageTests from "@/pages/teacher/ManageTests";
 import CreateTest from "@/pages/teacher/CreateTest";
 import Submissions from "@/pages/teacher/Submissions";
 import Students from "@/pages/teacher/Students";
+import TeacherNotificationSettings from "@/pages/teacher/NotificationSettings";
 
 // Admin Pages
 import InstituteSettings from "@/pages/admin/InstituteSettings";
@@ -52,6 +54,7 @@ const App = () => (
               <Route path="tests" element={<StudentTests />} />
               <Route path="tests/:testId" element={<TestDetails />} />
               <Route path="reports" element={<StudentReports />} />
+              <Route path="notifications" element={<StudentNotificationSettings />} />
             </Route>
 
             {/* Teacher Routes */}
@@ -62,6 +65,13 @@ const App = () => (
               <Route path="create-test" element={<CreateTest />} />
               <Route path="submissions" element={<Submissions />} />
               <Route path="students" element={<Students />} />
+              <Route path="notifications" element={<TeacherNotificationSettings />} />
+            </Route>
+
+            {/* Admin Routes */}
+            <Route path="/admin" element={<DashboardLayout />}>
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<TeacherDashboard />} />
               <Route path="settings" element={<InstituteSettings />} />
             </Route>
 

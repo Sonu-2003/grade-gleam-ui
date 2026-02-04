@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { availableBoards, availableSubjects, availableGrades, mockBatches } from '@/data/mockData';
@@ -7,11 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowLeft, Save, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Save, AlertCircle, Upload, FileText, X } from 'lucide-react';
 
 interface FormErrors {
   subject?: string;
@@ -21,6 +20,7 @@ interface FormErrors {
   totalMarks?: string;
   deadline?: string;
   assignedTo?: string;
+  questionPaper?: string;
 }
 
 export default function CreateTest() {
@@ -31,13 +31,15 @@ export default function CreateTest() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   // Form state
   const [subject, setSubject] = useState('');
   const [board, setBoard] = useState<Board | ''>('');
   const [grade, setGrade] = useState('');
   const [year, setYear] = useState(new Date().getFullYear().toString());
   const [chapter, setChapter] = useState('');
-  const [instructions, setInstructions] = useState('');
+  const [questionPaperFile, setQuestionPaperFile] = useState<File | null>(null);
   const [totalMarks, setTotalMarks] = useState('');
   const [deadline, setDeadline] = useState('');
   const [selectedBatches, setSelectedBatches] = useState<string[]>([]);
@@ -49,6 +51,7 @@ export default function CreateTest() {
     if (!board) newErrors.board = 'Board is required';
     if (!grade) newErrors.grade = 'Grade is required';
     if (!chapter.trim()) newErrors.chapter = 'Chapter is required';
+    if (!questionPaperFile) newErrors.questionPaper = 'Question paper PDF is required';
     if (!totalMarks || parseInt(totalMarks) <= 0) newErrors.totalMarks = 'Valid marks required';
     if (!deadline) newErrors.deadline = 'Deadline is required';
     if (selectedBatches.length === 0) newErrors.assignedTo = 'Select at least one batch';
@@ -199,16 +202,75 @@ export default function CreateTest() {
               )}
             </div>
 
-            {/* Instructions */}
+            {/* Upload Question Paper */}
             <div className="space-y-2">
-              <Label htmlFor="instructions">Instructions</Label>
-              <Textarea
-                id="instructions"
-                value={instructions}
-                onChange={(e) => setInstructions(e.target.value)}
-                placeholder="Enter test instructions for students..."
-                rows={4}
+              <Label>Upload Question Paper (PDF) *</Label>
+              <input
+                type="file"
+                ref={fileInputRef}
+                accept=".pdf"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    if (file.type !== 'application/pdf') {
+                      toast({
+                        title: 'Invalid file type',
+                        description: 'Please upload a PDF file only.',
+                        variant: 'destructive',
+                      });
+                      return;
+                    }
+                    setQuestionPaperFile(file);
+                  }
+                }}
               />
+              
+              {!questionPaperFile ? (
+                <div
+                  onClick={() => fileInputRef.current?.click()}
+                  className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors hover:border-primary hover:bg-primary/5 ${
+                    errors.questionPaper ? 'border-destructive' : 'border-border'
+                  }`}
+                >
+                  <Upload className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
+                  <p className="text-sm font-medium text-foreground">
+                    Click to upload question paper
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    PDF files only, max 10MB
+                  </p>
+                </div>
+              ) : (
+                <div className="flex items-center gap-3 p-4 rounded-lg border border-border bg-muted/50">
+                  <div className="p-2 rounded-lg bg-primary/10">
+                    <FileText className="h-5 w-5 text-primary" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-foreground truncate">
+                      {questionPaperFile.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {(questionPaperFile.size / 1024 / 1024).toFixed(2)} MB
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setQuestionPaperFile(null)}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              )}
+              
+              {errors.questionPaper && (
+                <p className="text-xs text-destructive flex items-center gap-1">
+                  <AlertCircle className="h-3 w-3" />
+                  {errors.questionPaper}
+                </p>
+              )}
             </div>
 
             {/* Marks and Deadline */}
