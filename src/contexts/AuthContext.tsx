@@ -6,6 +6,7 @@ interface AuthContextType {
   user: User | null;
   login: (email: string, password: string, role: UserRole) => boolean;
   logout: () => void;
+  updateProfile: (updates: { name?: string; avatar?: string }) => void;
   isAuthenticated: boolean;
 }
 
@@ -24,7 +25,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // For demo, create a user if not found
       const loggedInUser = matchedUser || {
         id: `${role}-demo`,
-        name: role === 'student' ? 'Demo Student' : 'Demo Teacher',
+        name: role === 'student' ? 'Demo Student' : role === 'teacher' ? 'Demo Teacher' : 'Demo Admin',
         email: email,
         role: role,
         batch: role === 'student' ? 'Grade 10 - A' : undefined,
@@ -39,8 +40,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
+  const updateProfile = (updates: { name?: string; avatar?: string }) => {
+    if (user) {
+      setUser({
+        ...user,
+        name: updates.name || user.name,
+        avatar: updates.avatar || user.avatar,
+      });
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user }}>
+    <AuthContext.Provider value={{ user, login, logout, updateProfile, isAuthenticated: !!user }}>
       {children}
     </AuthContext.Provider>
   );

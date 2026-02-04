@@ -42,7 +42,11 @@ export default function LoginPage() {
     const success = login(email, password, role);
     
     if (success) {
-      const redirectPath = role === 'teacher' ? '/teacher/dashboard' : '/student/dashboard';
+      const redirectPath = role === 'institute_admin' 
+        ? '/admin/dashboard' 
+        : role === 'teacher' 
+          ? '/teacher/dashboard' 
+          : '/student/dashboard';
       navigate(redirectPath);
     } else {
       setError('Invalid credentials. Please try again.');
@@ -77,12 +81,12 @@ export default function LoginPage() {
                 <RadioGroup 
                   value={role} 
                   onValueChange={(value) => setRole(value as UserRole)}
-                  className="grid grid-cols-2 gap-3"
+                  className="grid grid-cols-3 gap-3"
                 >
                   <Label
                     htmlFor="role-student"
                     className={cn(
-                      'flex items-center gap-3 p-4 rounded-lg border-2 cursor-pointer transition-all',
+                      'flex flex-col items-center gap-2 p-4 rounded-lg border-2 cursor-pointer transition-all',
                       role === 'student' 
                         ? 'border-primary bg-primary/5' 
                         : 'border-border hover:border-primary/50'
@@ -95,13 +99,13 @@ export default function LoginPage() {
                     )}>
                       <User className="h-4 w-4" />
                     </div>
-                    <span className="font-medium">Student</span>
+                    <span className="font-medium text-sm">Student</span>
                   </Label>
 
                   <Label
                     htmlFor="role-teacher"
                     className={cn(
-                      'flex items-center gap-3 p-4 rounded-lg border-2 cursor-pointer transition-all',
+                      'flex flex-col items-center gap-2 p-4 rounded-lg border-2 cursor-pointer transition-all',
                       role === 'teacher' 
                         ? 'border-primary bg-primary/5' 
                         : 'border-border hover:border-primary/50'
@@ -114,7 +118,26 @@ export default function LoginPage() {
                     )}>
                       <BookOpen className="h-4 w-4" />
                     </div>
-                    <span className="font-medium">Teacher</span>
+                    <span className="font-medium text-sm">Teacher</span>
+                  </Label>
+
+                  <Label
+                    htmlFor="role-admin"
+                    className={cn(
+                      'flex flex-col items-center gap-2 p-4 rounded-lg border-2 cursor-pointer transition-all',
+                      role === 'institute_admin' 
+                        ? 'border-primary bg-primary/5' 
+                        : 'border-border hover:border-primary/50'
+                    )}
+                  >
+                    <RadioGroupItem value="institute_admin" id="role-admin" className="sr-only" />
+                    <div className={cn(
+                      'p-2 rounded-full',
+                      role === 'institute_admin' ? 'bg-primary text-primary-foreground' : 'bg-muted'
+                    )}>
+                      <GraduationCap className="h-4 w-4" />
+                    </div>
+                    <span className="font-medium text-sm">Admin</span>
                   </Label>
                 </RadioGroup>
               </div>
