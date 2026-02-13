@@ -105,7 +105,7 @@ export default function RequestDemo() {
               <div className="p-2 rounded-lg gradient-primary">
                 <GraduationCap className="h-6 w-6 text-primary-foreground" />
               </div>
-              <span className="font-bold text-xl text-foreground">EduTest</span>
+              <span className="font-bold text-xl text-foreground">Skilletric</span>
             </Link>
             <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
               <ArrowLeft className="h-4 w-4" />
@@ -123,7 +123,7 @@ export default function RequestDemo() {
               Request a Demo
             </h1>
             <p className="text-lg text-muted-foreground mb-8">
-              See how EduTest can transform your institute's examination process. 
+              See how Skilletric can transform your institute's examination process. 
               Our team will give you a personalized walkthrough.
             </p>
 

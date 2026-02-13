@@ -320,11 +320,11 @@ export const pricingPlans: PricingPlan[] = [
     id: 'starter',
     name: 'Starter',
     description: 'Perfect for small coaching centers',
-    price: '$49',
+    price: '$25',
     priceNote: '/month',
     features: [
       'Up to 100 students',
-      'Up to 5 teachers',
+      'Up to 10 teachers',
       'Unlimited tests',
       'PDF submission & evaluation',
       'Basic analytics',
@@ -336,7 +336,7 @@ export const pricingPlans: PricingPlan[] = [
     id: 'professional',
     name: 'Professional',
     description: 'Ideal for growing institutes',
-    price: '$149',
+    price: '$60',
     priceNote: '/month',
     features: [
       'Up to 500 students',
@@ -379,7 +379,7 @@ export const testimonials: Testimonial[] = [
     name: 'Dr. Priya Sharma',
     role: 'Principal',
     institute: 'Delhi International School',
-    content: 'EduTest has revolutionized our examination process. We\'ve reduced administrative overhead by 70% and can now focus more on teaching quality.',
+    content: 'Skilletric has revolutionized our examination process. We\'ve reduced administrative overhead by 70% and can now focus more on teaching quality.',
     avatar: 'PS',
   },
   {
@@ -395,7 +395,7 @@ export const testimonials: Testimonial[] = [
     name: 'Sarah Chen',
     role: 'Head of Academics',
     institute: 'Singapore Learning Hub',
-    content: 'Managing 500+ students across multiple boards was a nightmare. EduTest made it seamless. The batch management feature is a game-changer.',
+    content: 'Managing 500+ students across multiple boards was a nightmare. Skilletric made it seamless. The batch management feature is a game-changer.',
     avatar: 'SC',
   },
 ];

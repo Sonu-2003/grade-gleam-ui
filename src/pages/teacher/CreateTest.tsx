@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import { availableBoards, availableSubjects, availableGrades, mockBatches } from '@/data/mockData';
+import { availableBoards, availableSubjects, availableGrades, mockUsers } from '@/data/mockData';
 import { Board } from '@/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -42,7 +42,7 @@ export default function CreateTest() {
   const [questionPaperFile, setQuestionPaperFile] = useState<File | null>(null);
   const [totalMarks, setTotalMarks] = useState('');
   const [deadline, setDeadline] = useState('');
-  const [selectedBatches, setSelectedBatches] = useState<string[]>([]);
+  const [selectedStudents, setSelectedStudents] = useState<string[]>([]);
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -54,7 +54,7 @@ export default function CreateTest() {
     if (!questionPaperFile) newErrors.questionPaper = 'Question paper PDF is required';
     if (!totalMarks || parseInt(totalMarks) <= 0) newErrors.totalMarks = 'Valid marks required';
     if (!deadline) newErrors.deadline = 'Deadline is required';
-    if (selectedBatches.length === 0) newErrors.assignedTo = 'Select at least one batch';
+    if (selectedStudents.length === 0) newErrors.assignedTo = 'Select at least one student';
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -86,12 +86,22 @@ export default function CreateTest() {
     navigate('/teacher/tests');
   };
 
-  const toggleBatch = (batchName: string) => {
-    setSelectedBatches(prev => 
-      prev.includes(batchName)
-        ? prev.filter(b => b !== batchName)
-        : [...prev, batchName]
+  const students = mockUsers.filter(u => u.role === 'student');
+
+  const toggleStudent = (studentId: string) => {
+    setSelectedStudents(prev => 
+      prev.includes(studentId)
+        ? prev.filter(s => s !== studentId)
+        : [...prev, studentId]
     );
+  };
+
+  const selectAllStudents = () => {
+    if (selectedStudents.length === students.length) {
+      setSelectedStudents([]);
+    } else {
+      setSelectedStudents(students.map(s => s.id));
+    }
   };
 
   return (
@@ -306,28 +316,31 @@ export default function CreateTest() {
               </div>
             </div>
 
-            {/* Assign to Batches */}
+            {/* Assign to Students */}
             <div className="space-y-3">
-              <Label>Assign to Batches *</Label>
+              <div className="flex items-center justify-between">
+                <Label>Assign to Students *</Label>
+                <Button type="button" variant="ghost" size="sm" onClick={selectAllStudents}>
+                  {selectedStudents.length === students.length ? 'Deselect All' : 'Select All'}
+                </Button>
+              </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {mockBatches.map((batch) => (
+                {students.map((student) => (
                   <label
-                    key={batch.id}
+                    key={student.id}
                     className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
-                      selectedBatches.includes(batch.name)
+                      selectedStudents.includes(student.id)
                         ? 'border-primary bg-primary/5'
                         : 'border-border hover:border-primary/50'
                     }`}
                   >
                     <Checkbox
-                      checked={selectedBatches.includes(batch.name)}
-                      onCheckedChange={() => toggleBatch(batch.name)}
+                      checked={selectedStudents.includes(student.id)}
+                      onCheckedChange={() => toggleStudent(student.id)}
                     />
                     <div>
-                      <p className="text-sm font-medium">{batch.name}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {batch.studentIds.length} students
-                      </p>
+                      <p className="text-sm font-medium">{student.name}</p>
+                      <p className="text-xs text-muted-foreground">{student.email}</p>
                     </div>
                   </label>
                 ))}

@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     question: 'Is there a setup fee?',
-    answer: 'No, there are no setup fees for any plan. You can start using EduTest immediately after signing up.',
+    answer: 'No, there are no setup fees for any plan. You can start using Skilletric immediately after signing up.',
   },
   {
     question: 'What payment methods do you accept?',
@@ -39,7 +39,7 @@ const faqs = [
 
 const comparisonFeatures = [
   { feature: 'Students', starter: 'Up to 100', professional: 'Up to 500', enterprise: 'Unlimited' },
-  { feature: 'Teachers', starter: 'Up to 5', professional: 'Up to 25', enterprise: 'Unlimited' },
+  { feature: 'Teachers', starter: 'Up to 10', professional: 'Up to 25', enterprise: 'Unlimited' },
   { feature: 'Tests', starter: 'Unlimited', professional: 'Unlimited', enterprise: 'Unlimited' },
   { feature: 'PDF Submissions', starter: '✓', professional: '✓', enterprise: '✓' },
   { feature: 'Basic Analytics', starter: '✓', professional: '✓', enterprise: '✓' },
@@ -64,7 +64,7 @@ export default function PricingPage() {
               <div className="p-2 rounded-lg gradient-primary">
                 <GraduationCap className="h-6 w-6 text-primary-foreground" />
               </div>
-              <span className="font-bold text-xl text-foreground">EduTest</span>
+              <span className="font-bold text-xl text-foreground">Skilletric</span>
             </Link>
             <div className="flex items-center gap-4">
               <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
@@ -222,7 +222,7 @@ export default function PricingPage() {
       {/* Footer */}
       <footer className="py-8 bg-sidebar text-sidebar-foreground">
         <div className="max-w-7xl mx-auto px-4 text-center text-sm text-sidebar-foreground/60">
-          <p>© {new Date().getFullYear()} EduTest. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Skilletric. All rights reserved.</p>
         </div>
       </footer>
     </div>

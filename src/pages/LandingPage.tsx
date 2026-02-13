@@ -36,7 +36,7 @@ export default function LandingPage() {
               <div className="p-2 rounded-lg gradient-primary">
                 <GraduationCap className="h-6 w-6 text-primary-foreground" />
               </div>
-              <span className="font-bold text-xl text-foreground">EduTest</span>
+              <span className="font-bold text-xl text-foreground">Skilletric</span>
             </div>
             <div className="hidden md:flex items-center gap-8">
               <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">Features</a>
@@ -144,7 +144,7 @@ export default function LandingPage() {
                 <div className="text-5xl font-bold text-primary mb-2">70%</div>
                 <p className="text-lg text-foreground font-medium mb-4">Reduction in Administrative Overhead</p>
                 <p className="text-muted-foreground">
-                  Average savings reported by institutes after switching to EduTest
+                  Average savings reported by institutes after switching to Skilletric
                 </p>
               </div>
             </div>
@@ -273,7 +273,7 @@ export default function LandingPage() {
               Trusted by Leading Institutes
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              See what educational leaders say about EduTest
+              See what educational leaders say about Skilletric
             </p>
           </div>
 
@@ -337,7 +337,7 @@ export default function LandingPage() {
                 <div className="p-2 rounded-lg gradient-primary">
                   <GraduationCap className="h-5 w-5 text-primary-foreground" />
                 </div>
-                <span className="font-bold text-lg">EduTest</span>
+                <span className="font-bold text-lg">Skilletric</span>
               </div>
               <p className="text-sidebar-foreground/60 text-sm">
                 The complete test & evaluation platform for modern educational institutes.
@@ -369,7 +369,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="border-t border-sidebar-border pt-8 text-center text-sm text-sidebar-foreground/60">
-            <p>© {new Date().getFullYear()} EduTest. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Skilletric. All rights reserved.</p>
           </div>
         </div>
       </footer>
