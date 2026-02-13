@@ -66,7 +66,7 @@ export default function ManageTests() {
                     <TableCell>
                       <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
                         <Users className="h-3.5 w-3.5" />
-                        {test.assignedTo.length} batch(es)
+                        {test.assignedTo.length} student(s)
                       </div>
                     </TableCell>
                   </TableRow>

@@ -82,7 +82,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                 <GraduationCap className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <h1 className="font-semibold text-sidebar-foreground">EduTest</h1>
+                <h1 className="font-semibold text-sidebar-foreground">Skilletric</h1>
                 <p className="text-xs text-sidebar-foreground/60">Evaluation Portal</p>
               </div>
             </div>

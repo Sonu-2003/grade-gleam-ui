@@ -63,7 +63,7 @@ export default function LoginPage() {
           <div className="inline-flex items-center justify-center p-3 rounded-2xl gradient-primary mb-4">
             <GraduationCap className="h-10 w-10 text-primary-foreground" />
           </div>
-          <h1 className="text-2xl font-bold text-foreground">EduTest Portal</h1>
+          <h1 className="text-2xl font-bold text-foreground">Skilletric Portal</h1>
           <p className="text-muted-foreground mt-1">Test & Evaluation System</p>
         </div>
 

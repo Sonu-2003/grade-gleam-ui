@@ -120,7 +120,7 @@ export function TopNavigation() {
                 <GraduationCap className="h-5 w-5 text-primary-foreground" />
               </div>
               <div className="hidden sm:block">
-                <h1 className="font-semibold text-foreground text-sm">EduTest</h1>
+                <h1 className="font-semibold text-foreground text-sm">Skilletric</h1>
                 <p className="text-xs text-muted-foreground">Evaluation Portal</p>
               </div>
             </div>
@@ -239,7 +239,7 @@ export function TopNavigation() {
                     <div className="p-2 rounded-lg gradient-primary">
                       <GraduationCap className="h-5 w-5 text-primary-foreground" />
                     </div>
-                    EduTest
+                    Skilletric
                   </SheetTitle>
                 </SheetHeader>
                 <nav className="mt-6 flex flex-col gap-1">
